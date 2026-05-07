@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Açúcar & Canela 🍰 - Experiência Doce</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'candy-pink': '#f4a7c1',
+                        'candy-green': '#96c291',
+                        'candy-cream': '#fff5e6',
+                        'candy-brown': '#8b5e3c',
+                        'candy-soft-pink': '#ffe4e1',
+                    },
+                    fontFamily: {
+                        cursive: ['"Dancing Script"', 'cursive'],
+                        sans: ['Quicksand', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'artisan': '3rem',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --p: #f4a7c1;
+            --g: #96c291;
+            --c: #fff5e6;
+            --b: #8b5e3c;
+        }
+
+        * {
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="%23f4a7c1"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') 10 10, auto;
+        }
+
+        body {
+            background-color: var(--c);
+            color: var(--b);
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            opacity: 0;
+            animation: fadeInBody 1s ease-out forwards;
+        }
+
+        @keyframes fadeInBody {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Optimized Floating */
+        .floating {
+            animation: floating 5s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        @keyframes floating {
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            33% {
+                transform: translate(10px, -20px) rotate(2deg);
+            }
+
+            66% {
+                transform: translate(-5px, -10px) rotate(-1deg);
+            }
+        }
+
+        /* Modern Glassmorphism */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(139, 94, 60, 0.1);
+        }
+
+        /* Smooth Card Reveal */
+        .reveal-card {
+            opacity: 0;
+            transform: translateY(40px) scale(0.95);
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            will-change: transform, opacity;
+        }
+
+        .reveal-card.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Squishy Button */
+        .btn-squishy {
+            background: var(--p);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            box-shadow: 0 8px 0 #e096b0;
+            transition: all 0.1s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            border: 2px solid white;
+            transform-origin: center;
+        }
+
+        .btn-squishy:active {
+            transform: translateY(4px) scale(0.98);
+            box-shadow: 0 4px 0 #e096b0;
+        }
+
+        .btn-squishy:hover {
+            transform: scale(1.03);
+            background: #fbc7d4;
+        }
+
+        /* Icing Decoration */
+        .icing-border {
+            position: absolute;
+            width: 100%;
+            height: 50px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5,73.84-4.36,147.54,16.88,218.2,35.26,69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113,2.29,1200,52.47V0Z" fill="%23ffffff" opacity=".25"></path><path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5V0Z" fill="%23ffffff" opacity=".5"></path><path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" fill="%23ffffff"></path></svg>');
+            background-size: cover;
+            z-index: 10;
+        }
+
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 5px;
+            background: var(--p);
+            width: 0%;
+            z-index: 200;
+            transition: width 0.1s;
+        }
+
+        .insta-grid-item {
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .insta-grid-item:hover {
+            transform: scale(1.1) rotate(3deg);
+            z-index: 10;
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <div class="scroll-progress" id="progress"></div>
+
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 w-full z-50 p-4">
+        <div
+            class="max-w-5xl mx-auto glass-panel px-8 py-3 rounded-full flex justify-between items-center shadow-xl border-2 border-white/50">
+            <div class="flex items-center gap-3">
+                <img src="file:///C:/Users/User/.gemini/antigravity/brain/0571cbab-7dd0-4a86-8dd0-ca9bfcdfb085/media__1777502461722.jpg"
+                    alt="Logo" class="w-10 h-10 rounded-full border-2 border-candy-pink shadow-md object-cover">
+                <span class="text-3xl font-bold font-cursive text-candy-brown">Açúcar & Canela</span>
+            </div>
+            <div class="hidden md:flex gap-8 font-bold text-[10px] uppercase tracking-[0.2em] text-candy-brown/60">
+                <a href="#bolos" class="hover:text-candy-pink transition-all">Cardápio</a>
+                <a href="#personalize" class="hover:text-candy-pink transition-all">Monte o Seu</a>
+                <a href="https://www.instagram.com/ana_acanelinha" target="_blank"
+                    class="hover:text-candy-pink transition-all">Instagram</a>
+            </div>
+            <a href="https://wa.me/5511910052707"
+                class="bg-candy-pink text-white px-6 py-2 rounded-full font-bold text-sm shadow-lg hover:brightness-110 transition-all">
+                Pedir
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section
+        class="min-h-screen pt-40 pb-20 px-4 relative flex items-center justify-center text-center overflow-hidden">
+        <div class="max-w-4xl space-y-12 relative z-10">
+            <div class="relative inline-block mt-10">
+                <!-- Nova Hello Kitty -->
+                <img src="https://media1.tenor.com/m/a0wKygXm9uIAAAAC/potzypot.gif" alt="Hello Kitty"
+                    class="absolute -top-16 md:-top-20 -right-4 md:-right-10 w-20 md:w-28 h-20 md:h-28 object-contain floating z-20"
+                    style="animation-delay: 1s; mix-blend-mode: multiply;">
+                <!-- Antiga Hello Kitty -->
+                <img src="https://media1.tenor.com/m/KMKY1lk2vF0AAAAC/fgsfzsef.gif" alt="Hello Kitty"
+                    class="absolute -top-16 md:-top-20 -left-4 md:-left-10 w-20 md:w-28 h-20 md:h-28 object-contain floating z-20"
+                    style="animation-delay: 2s; mix-blend-mode: multiply;">
+                <div
+                    class="bg-white/90 backdrop-blur px-8 py-3 rounded-full text-candy-pink font-bold border border-candy-pink/30 floating relative z-10 shadow-lg">
+                    Doces com carinho 🍰✨️
+                </div>
+            </div>
+            <h1 class="text-5xl sm:text-6xl md:text-[8rem] lg:text-[9rem] font-bold leading-tight md:leading-none tracking-tighter">
+                Sabor <span class="text-candy-pink italic">Inesquecível</span> <br>
+                <span class="text-candy-green">em cada pedaço!</span>
+            </h1>
+            <p class="text-xl md:text-3xl italic opacity-70 max-w-2xl mx-auto leading-relaxed px-4">
+                "Doces feitos com amor, a adoçar seu dia!" ♡
+            </p>
+            <div class="pt-6">
+                <a href="https://wa.me/5511910052707" class="btn-squishy text-lg md:text-2xl px-8 md:px-12 py-4 md:py-5 shadow-2xl">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+                        <path
+                            d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+                    </svg>
+                    Quero um doce agora!
+                </a>
+            </div>
+        </div>
+
+        <!-- Decorative Blobs -->
+        <div class="absolute -top-20 -left-20 w-[600px] h-[600px] bg-candy-pink/10 rounded-full blur-[100px] floating">
+        </div>
+        <div class="absolute -bottom-20 -right-20 w-[600px] h-[600px] bg-candy-green/10 rounded-full blur-[100px] floating"
+            style="animation-delay: 2s;"></div>
+
+        <div class="icing-border bottom-0 left-0"></div>
+    </section>
+
+    <!-- MENU BOLOS -->
+    <section id="bolos" class="py-32 px-4 bg-white relative">
+        <div class="max-w-6xl mx-auto text-center">
+            <h2 class="text-5xl md:text-8xl font-bold mb-10 md:mb-20 reveal-card">Nossos <br class="md:hidden"><span
+                    class="text-candy-pink">Bolos</span> 🎂</h2>
+
+            <div class="grid md:grid-cols-3 gap-12">
+                <!-- Bolo 1 -->
+                <div
+                    class="reveal-card bg-candy-cream/20 p-6 rounded-[4rem] group hover:bg-white transition-all duration-500 shadow-xl border-2 border-transparent hover:border-candy-pink/20">
+                    <div class="relative rounded-[3rem] overflow-hidden h-72 mb-8">
+                        <img src="file:///C:/Users/User/.gemini/antigravity/brain/0571cbab-7dd0-4a86-8dd0-ca9bfcdfb085/bolo_chocolate_png_1777499357930.png"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-all duration-700">
+                        <div
+                            class="absolute bottom-6 right-6 bg-white px-5 py-2 rounded-full font-bold text-candy-pink text-sm shadow-md">
+                            R$ 24,99</div>
+                    </div>
+                    <h3 class="text-4xl mb-3">Chocolate</h3>
+                    <p class="text-sm opacity-60 mb-8 italic">Massa fofinha com ganache artesanal.</p>
+                    <a href="https://wa.me/5511910052707" class="btn-squishy w-full justify-center">Peça o seu!</a>
+                </div>
+                <!-- Bolo 2 -->
+                <div class="reveal-card bg-candy-cream/20 p-6 rounded-[4rem] group hover:bg-white transition-all duration-500 shadow-xl border-2 border-transparent hover:border-candy-pink/20"
+                    style="transition-delay: 0.2s;">
+                    <div class="relative rounded-[3rem] overflow-hidden h-72 mb-8">
+                        <img src="file:///C:/Users/User/.gemini/antigravity/brain/0571cbab-7dd0-4a86-8dd0-ca9bfcdfb085/bolo_cenoura_png_1777499369066.png"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-all duration-700">
+                        <div
+                            class="absolute bottom-6 right-6 bg-white px-5 py-2 rounded-full font-bold text-candy-pink text-sm shadow-md">
+                            R$ 24,99</div>
+                    </div>
+                    <h3 class="text-4xl mb-3">Cenoura</h3>
+                    <p class="text-sm opacity-60 mb-8 italic">O clássico com calda de brigadeiro.</p>
+                    <a href="https://wa.me/5511910052707" class="btn-squishy w-full justify-center">Peça o seu!</a>
+                </div>
+                <!-- Bolo 3 -->
+                <div class="reveal-card bg-candy-cream/20 p-6 rounded-[4rem] group hover:bg-white transition-all duration-500 shadow-xl border-2 border-transparent hover:border-candy-pink/20"
+                    style="transition-delay: 0.4s;">
+                    <div class="relative rounded-[3rem] overflow-hidden h-72 mb-8">
+                        <img src="file:///C:/Users/User/.gemini/antigravity/brain/0571cbab-7dd0-4a86-8dd0-ca9bfcdfb085/bolo_laranja_png_1777499382190.png"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-all duration-700">
+                        <div
+                            class="absolute bottom-6 right-6 bg-white px-5 py-2 rounded-full font-bold text-candy-pink text-sm shadow-md">
+                            R$ 24,99</div>
+                    </div>
+                    <h3 class="text-4xl mb-3">Laranja</h3>
+                    <p class="text-sm opacity-60 mb-8 italic">Sabor cítrico e refrescante.</p>
+                    <a href="https://wa.me/5511910052707" class="btn-squishy w-full justify-center">Peça o seu!</a>
+                </div>
+            </div>
+            <p class="text-sm opacity-40 italic mt-12">* Imagens meramente ilustrativas.</p>
+        </div>
+        <div class="icing-border bottom-0 left-0 rotate-180 opacity-10"></div>
+    </section>
+    <!-- SECTION 2: BOLOS DE POTE -->
+    <section class="py-48 px-4 bg-candy-cream/50 relative">
+        <div class="icing-border top-0 left-0"></div>
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-20 items-center">
+                <div class="space-y-10 reveal-card">
+                    <h2 class="text-5xl md:text-[5rem] font-bold leading-tight">Bolos de <span
+                            class="text-candy-green italic">Pote</span> 🧁</h2>
+                    <p class="text-2xl italic opacity-70">"Pequenos no tamanho, gigantes no sabor!" ♡ Ideal para um mimo
+                        a qualquer hora.</p>
+
+                    <div class="grid gap-6">
+                        <div
+                            class="flex items-center justify-between p-6 glass-panel rounded-[2.5rem] border-2 border-white hover:translate-x-4 transition-all group">
+                            <div class="flex items-center gap-6">
+                                <img src="file:///C:/Users/User/.gemini/antigravity/brain/0571cbab-7dd0-4a86-8dd0-ca9bfcdfb085/media__1777502062861.jpg"
+                                    class="w-20 h-20 rounded-2xl object-cover shadow-md group-hover:scale-110 transition-transform">
+                                <div>
+                                    <h4 class="text-2xl font-bold">Chocolate</h4>
+                                    <p class="text-sm opacity-50">R$ 8,00</p>
+                                </div>
+                            </div>
+                            <a href="https://wa.me/5511910052707"
+                                class="bg-candy-pink/10 text-candy-pink p-3 rounded-full hover:bg-candy-pink hover:text-white transition-all">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                                    viewBox="0 0 256 256">
+                                    <path
+                                        d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z">
+                                    </path>
+                                </svg>
+                            </a>
+                        </div>
+                        <div
+                            class="flex items-center justify-between p-6 glass-panel rounded-[2.5rem] border-2 border-white hover:translate-x-4 transition-all group">
+                            <div class="flex items-center gap-6">
+                                <img src="file:///C:/Users/User/.gemini/antigravity/brain/0571cbab-7dd0-4a86-8dd0-ca9bfcdfb085/media__1777502259882.jpg"
+                                    class="w-20 h-20 rounded-2xl object-cover shadow-md group-hover:scale-110 transition-transform">
+                                <div>
+                                    <h4 class="text-2xl font-bold">Cenoura & Brigadeiro</h4>
+                                    <p class="text-sm opacity-50">R$ 8,00</p>
+                                </div>
+                            </div>
+                            <a href="https://wa.me/5511910052707"
+                                class="bg-candy-pink/10 text-candy-pink p-3 rounded-full hover:bg-candy-pink hover:text-white transition-all">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                                    viewBox="0 0 256 256">
+                                    <path
+                                        d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z">
+                                    </path>
+                                </svg>
+                            </a>
+                        </div>
+                        <div
+                            class="flex items-center justify-between p-6 glass-panel rounded-[2.5rem] border-2 border-white hover:translate-x-4 transition-all group">
+                            <div class="flex items-center gap-6">
+                                <img src="file:///C:/Users/User/.gemini/antigravity/brain/0571cbab-7dd0-4a86-8dd0-ca9bfcdfb085/media__1777502266138.jpg"
+                                    class="w-20 h-20 rounded-2xl object-cover shadow-md group-hover:scale-110 transition-transform">
+                                <div>
+                                    <h4 class="text-2xl font-bold">Laranja</h4>
+                                    <p class="text-sm opacity-50">R$ 8,00</p>
+                                </div>
+                            </div>
+                            <a href="https://wa.me/5511910052707"
+                                class="bg-candy-pink/10 text-candy-pink p-3 rounded-full hover:bg-candy-pink hover:text-white transition-all">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                                    viewBox="0 0 256 256">
+                                    <path
+                                        d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z">
+                                    </path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative flex justify-center reveal-card" style="transition-delay: 0.2s;">
+                    <div
+                        class="w-full max-w-md h-96 md:h-[550px] bg-white rounded-[3.5rem] p-4 shadow-2xl rotate-[-3deg] border-4 border-white overflow-hidden">
+                        <img src="file:///C:/Users/User/.gemini/antigravity/brain/0571cbab-7dd0-4a86-8dd0-ca9bfcdfb085/media__1777502259882.jpg"
+                            class="w-full h-full object-cover rounded-[2.5rem]">
+                    </div>
+                </div>
+            </div>
+            <p class="text-sm opacity-40 italic mt-12 text-center">* Imagens meramente ilustrativas.</p>
+        </div>
+    </section>
+
+    <!-- SECTION 2.5: BRIGADEIROS -->
+    <section id="brigadeiros" class="py-32 px-4 bg-candy-soft-pink/20 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-5xl md:text-[6rem] font-bold reveal-card leading-tight md:leading-none">Brigadeiros <br class="md:hidden"><span class="text-candy-pink italic">Artesanais</span></h2>
+                <p class="text-2xl italic opacity-70 mt-6 reveal-card" style="transition-delay: 0.1s;">"Pequenos, MAS IRRESISTÍVEIS!" ♡</p>
+                <div class="flex flex-wrap justify-center gap-4 mt-8 reveal-card" style="transition-delay: 0.2s;">
+                    <span class="bg-white text-candy-green font-bold px-4 py-2 rounded-full text-xs shadow-sm">🌱 Ingredientes de Qualidade</span>
+                    <span class="bg-white text-candy-pink font-bold px-4 py-2 rounded-full text-xs shadow-sm">❤️ Feito com Carinho</span>
+                    <span class="bg-white text-candy-brown font-bold px-4 py-2 rounded-full text-xs shadow-sm">✨ Perfeito para qualquer ocasião</span>
+                </div>
+            </div>
+
+            <!-- Preços -->
+            <div class="grid md:grid-cols-2 gap-8 mb-16">
+                <div class="bg-white p-8 md:p-12 rounded-[3rem] shadow-xl border-4 border-candy-cream reveal-card flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left hover:scale-[1.02] transition-transform" style="transition-delay: 0.3s;">
+                    <div>
+                        <h3 class="text-7xl md:text-[5rem] leading-none font-bold text-candy-pink">50</h3>
+                        <p class="text-xl font-bold uppercase tracking-widest text-candy-green">Brigadeiros</p>
+                    </div>
+                    <div class="md:border-l-2 border-dashed border-candy-cream md:pl-8">
+                        <p class="text-sm font-bold opacity-60 uppercase tracking-widest mb-1">A partir de</p>
+                        <p class="text-4xl md:text-5xl font-bold text-candy-pink bg-candy-pink/10 px-4 py-2 rounded-2xl inline-block">R$ 74,99</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-8 md:p-12 rounded-[3rem] shadow-xl border-4 border-candy-green/20 reveal-card flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left hover:scale-[1.02] transition-transform" style="transition-delay: 0.4s;">
+                    <div>
+                        <h3 class="text-7xl md:text-[5rem] leading-none font-bold text-candy-green">100</h3>
+                        <p class="text-xl font-bold uppercase tracking-widest text-candy-green">Brigadeiros</p>
+                    </div>
+                    <div class="md:border-l-2 border-dashed border-candy-cream md:pl-8">
+                        <p class="text-sm font-bold opacity-60 uppercase tracking-widest mb-1">A partir de</p>
+                        <p class="text-4xl md:text-5xl font-bold text-candy-pink bg-candy-pink/10 px-4 py-2 rounded-2xl inline-block">R$ 130,00</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sabores -->
+            <div class="bg-white p-10 md:p-16 rounded-[4rem] shadow-2xl relative overflow-hidden reveal-card border-4 border-candy-cream/50" style="transition-delay: 0.5s;">
+                <div class="absolute top-0 left-0 w-full h-full opacity-[0.03] pointer-events-none" style="background-image: radial-gradient(var(--p) 2px, transparent 2px); background-size: 30px 30px;"></div>
+                
+                <div class="text-center mb-16 relative z-10">
+                    <span class="bg-candy-pink text-white px-8 py-3 rounded-full font-bold uppercase tracking-widest text-sm shadow-lg border-2 border-white">Nossos Sabores</span>
+                    <p class="mt-8 font-bold text-2xl text-candy-brown">Personalizados: Fazemos do seu jeitinho!</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-12 relative z-10">
+                    <!-- Sabor Tradicional -->
+                    <div class="text-center space-y-8 group">
+                        <div class="w-48 h-48 mx-auto bg-[#f5e6dc] rounded-full flex items-center justify-center p-2 shadow-inner group-hover:-translate-y-4 transition-transform duration-500 relative">
+                            <img src="file:///C:/Users/User/.gemini/antigravity/brain/1d41e8b7-7598-4747-b1eb-031de2a1448c/brigadeiro_tradicional_1777873138776.png" class="w-full h-full object-cover rounded-full shadow-md border-4 border-white" alt="Tradicional">
+                            <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-white px-6 py-1 rounded-full shadow-lg text-candy-brown font-bold text-xl border-2 border-candy-cream whitespace-nowrap z-10">Tradicional</div>
+                        </div>
+                        <p class="text-lg opacity-80 italic px-4 mt-6">O clássico que nunca sai de moda!</p>
+                    </div>
+                    <!-- Sabor Ninho -->
+                    <div class="text-center space-y-8 group">
+                        <div class="w-48 h-48 mx-auto bg-candy-green/10 rounded-full flex items-center justify-center p-2 shadow-inner group-hover:-translate-y-4 transition-transform duration-500 relative">
+                            <img src="file:///C:/Users/User/.gemini/antigravity/brain/1d41e8b7-7598-4747-b1eb-031de2a1448c/brigadeiro_ninho_1777873217293.png" class="w-full h-full object-cover rounded-full shadow-md border-4 border-white" alt="Ninho">
+                            <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-candy-green text-white px-6 py-1 rounded-full shadow-lg font-bold text-xl border-2 border-white whitespace-nowrap z-10">Ninho</div>
+                        </div>
+                        <p class="text-lg opacity-80 italic px-4 mt-6">Cremoso, suave e simplesmente perfeito!</p>
+                    </div>
+                    <!-- Sabor Nesquik -->
+                    <div class="text-center space-y-8 group">
+                        <div class="w-48 h-48 mx-auto bg-candy-pink/10 rounded-full flex items-center justify-center p-2 shadow-inner group-hover:-translate-y-4 transition-transform duration-500 relative">
+                            <img src="file:///C:/Users/User/.gemini/antigravity/brain/1d41e8b7-7598-4747-b1eb-031de2a1448c/brigadeiro_morango_1777873306060.png" class="w-full h-full object-cover rounded-full shadow-md border-4 border-white" alt="Nesquik">
+                            <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-candy-pink text-white px-6 py-1 rounded-full shadow-lg font-bold text-xl border-2 border-white whitespace-nowrap z-10">Nesquik</div>
+                        </div>
+                        <p class="text-lg opacity-80 italic px-4 mt-6">Sabor marcante que conquista no primeiro mordisco!</p>
+                    </div>
+                </div>
+
+                <div class="mt-20 text-center border-t-2 border-dashed border-candy-cream pt-12 relative z-10">
+                    <a href="https://wa.me/5511910052707" class="btn-squishy text-2xl px-12 py-5 shadow-2xl hover:scale-105">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" /><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" /></svg>
+                        Faça seu Pedido! 
+                    </a>
+                </div>
+            </div>
+            
+            <p class="text-sm opacity-40 italic mt-12 text-center">* Imagens meramente ilustrativas.</p>
+        </div>
+    </section>
+    <!-- SECTION 3: ADICIONAIS -->
+    <section class="py-48 px-4 bg-white relative">
+        <div class="max-w-7xl mx-auto text-center">
+            <h2 class="text-5xl md:text-8xl font-bold mb-10 md:mb-20 reveal-card">Nossos <br class="md:hidden"><span
+                    class="text-candy-pink">Adicionais</span> ✨</h2>
+
+            <div class="grid md:grid-cols-3 gap-12">
+                <!-- Adicional 1 -->
+                <div
+                    class="reveal-card bg-candy-cream/20 p-6 rounded-[4rem] group hover:bg-candy-soft-pink/20 transition-all duration-500 shadow-xl border-2 border-transparent hover:border-candy-pink/20">
+                    <div class="relative rounded-[3rem] overflow-hidden h-60 mb-8">
+                        <img src="file:///C:/Users/User/.gemini/antigravity/brain/0571cbab-7dd0-4a86-8dd0-ca9bfcdfb085/adicional_brigadeiro_png_1777499837312.png"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-all duration-700">
+                    </div>
+                    <h3 class="text-3xl mb-3">Calda de Brigadeiro</h3>
+                    <p class="font-bold text-candy-green text-2xl mb-8">R$ 10,00</p>
+                    <a href="https://wa.me/5511910052707" class="btn-squishy w-full justify-center">Adicionar!</a>
+                </div>
+                <!-- Adicional 2 -->
+                <div class="reveal-card bg-candy-cream/20 p-6 rounded-[4rem] group hover:bg-candy-soft-pink/20 transition-all duration-500 shadow-xl border-2 border-transparent hover:border-candy-pink/20"
+                    style="transition-delay: 0.2s;">
+                    <div class="relative rounded-[3rem] overflow-hidden h-60 mb-8">
+                        <img src="file:///C:/Users/User/.gemini/antigravity/brain/0571cbab-7dd0-4a86-8dd0-ca9bfcdfb085/adicional_ninho_png_1777499852451.png"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-all duration-700">
+                    </div>
+                    <h3 class="text-3xl mb-3">Calda de Ninho</h3>
+                    <p class="font-bold text-candy-green text-2xl mb-8">R$ 10,00</p>
+                    <a href="https://wa.me/5511910052707" class="btn-squishy w-full justify-center">Adicionar!</a>
+                </div>
+                <!-- Adicional 3 -->
+                <div class="reveal-card bg-candy-cream/20 p-6 rounded-[4rem] group hover:bg-candy-soft-pink/20 transition-all duration-500 shadow-xl border-2 border-transparent hover:border-candy-pink/20"
+                    style="transition-delay: 0.4s;">
+                    <div class="relative rounded-[3rem] overflow-hidden h-60 mb-8">
+                        <img src="file:///C:/Users/User/.gemini/antigravity/brain/0571cbab-7dd0-4a86-8dd0-ca9bfcdfb085/adicional_frutas_png_1777499866275.png"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-all duration-700">
+                    </div>
+                    <h3 class="text-3xl mb-3">Frutas Frescas</h3>
+                    <p class="font-bold text-candy-green text-2xl mb-8">R$ 8,00</p>
+                    <a href="https://wa.me/5511910052707" class="btn-squishy w-full justify-center">Adicionar!</a>
+                </div>
+            </div>
+            <p class="text-sm opacity-40 italic mt-12">* Imagens meramente ilustrativas.</p>
+        </div>
+        <div class="icing-border bottom-0 left-0 rotate-180 opacity-10"></div>
+    </section>
+
+    <!-- SECTION 4: PERSONALIZAÇÃO -->
+    <section id="personalize" class="py-48 px-4 bg-candy-soft-pink/10 relative">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-20 items-center">
+            <div class="reveal-card">
+                <div class="relative p-4 bg-white rounded-[4rem] shadow-2xl rotate-2">
+                    <img src="file:///C:/Users/User/.gemini/antigravity/brain/0571cbab-7dd0-4a86-8dd0-ca9bfcdfb085/bolo_laranja_png_1777499382190.png"
+                        class="w-full h-96 md:h-[600px] object-cover rounded-[3.5rem]">
+                    <div
+                        class="absolute -bottom-5 right-0 md:-right-10 bg-candy-green text-white p-8 md:p-10 rounded-[3rem] shadow-2xl rotate-[-5deg] border-4 border-white floating">
+                        <p class="text-sm font-bold opacity-80 uppercase tracking-widest mb-1">A partir de</p>
+                        <p class="text-6xl font-bold">R$ 34,50</p>
+                    </div>
+                </div>
+            </div>
+            <div class="space-y-12 reveal-card" style="transition-delay: 0.3s;">
+                <h2 class="text-5xl md:text-[7rem] font-bold leading-tight">Monte seu <br> <span
+                        class="text-candy-pink italic">Próprio Bolo</span></h2>
+                <p class="text-2xl italic opacity-60">"Do seu jeito, do seu gosto, do seu momento!" ♡</p>
+
+                <div class="space-y-6 relative mt-10">
+                    <!-- Linha Conectora (Desktop) -->
+                    <div
+                        class="absolute left-[2rem] top-10 bottom-10 w-1 bg-candy-pink/30 rounded-full hidden md:block z-0">
+                    </div>
+
+                    <!-- Passo 1 -->
+                    <div class="flex items-center gap-6 relative group z-10">
+                        <div
+                            class="w-16 h-16 shrink-0 bg-candy-pink text-white rounded-full flex items-center justify-center text-2xl font-bold shadow-xl border-4 border-candy-soft-pink group-hover:scale-110 transition-transform">
+                            1</div>
+                        <div
+                            class="p-6 bg-white rounded-[2.5rem] border-2 border-transparent hover:border-candy-pink/20 shadow-lg flex-1 group-hover:translate-x-4 transition-all">
+                            <h4 class="text-2xl font-bold text-candy-brown">Escolha a Massa 🍰</h4>
+                            <p class="text-sm opacity-60 mt-1">Chocolate Belga, Cenoura Gourmet ou Laranja.</p>
+                        </div>
+                    </div>
+
+                    <!-- Passo 2 -->
+                    <div class="flex items-center gap-6 relative group z-10">
+                        <div
+                            class="w-16 h-16 shrink-0 bg-candy-green text-white rounded-full flex items-center justify-center text-2xl font-bold shadow-xl border-4 border-[#eaf3ed] group-hover:scale-110 transition-transform">
+                            2</div>
+                        <div
+                            class="p-6 bg-white rounded-[2.5rem] border-2 border-transparent hover:border-candy-green/20 shadow-lg flex-1 group-hover:translate-x-4 transition-all">
+                            <h4 class="text-2xl font-bold text-candy-brown">A Cobertura 🍯</h4>
+                            <p class="text-sm opacity-60 mt-1">Calda quente de Brigadeiro ou Creme de Ninho.</p>
+                        </div>
+                    </div>
+
+                    <!-- Passo 3 -->
+                    <div class="flex items-center gap-6 relative group z-10">
+                        <div
+                            class="w-16 h-16 shrink-0 bg-candy-brown text-white rounded-full flex items-center justify-center text-2xl font-bold shadow-xl border-4 border-[#f0ebe1] group-hover:scale-110 transition-transform">
+                            3</div>
+                        <div
+                            class="p-6 bg-white rounded-[2.5rem] border-2 border-transparent hover:border-candy-brown/20 shadow-lg flex-1 group-hover:translate-x-4 transition-all">
+                            <h4 class="text-2xl font-bold text-candy-brown">O Toque Final</h4>
+                            <p class="text-sm opacity-60 mt-1">Morangos frescos, uvas ou confeitos especiais.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="https://wa.me/5511910052707" class="btn-squishy text-2xl w-full justify-center py-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+                        <path
+                            d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+                    </svg>
+                    Personalizar no WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- INSTAGRAM PREVIEW -->
+    <section class="py-32 px-4 bg-white text-center">
+        <div class="max-w-6xl mx-auto space-y-16">
+            <h2 class="text-4xl md:text-8xl font-bold reveal-card break-words">Siga a <br class="md:hidden">@ana_acanelinha</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="insta-grid-item rounded-[2.5rem] overflow-hidden shadow-xl aspect-square">
+                    <img src="file:///C:/Users/User/.gemini/antigravity/brain/0571cbab-7dd0-4a86-8dd0-ca9bfcdfb085/bolo_chocolate_png_1777499357930.png"
+                        class="w-full h-full object-cover">
+                </div>
+                <div class="insta-grid-item rounded-[2.5rem] overflow-hidden shadow-xl aspect-square mt-12">
+                    <img src="file:///C:/Users/User/.gemini/antigravity/brain/0571cbab-7dd0-4a86-8dd0-ca9bfcdfb085/bolo_cenoura_png_1777499369066.png"
+                        class="w-full h-full object-cover">
+                </div>
+                <div class="insta-grid-item rounded-[2.5rem] overflow-hidden shadow-xl aspect-square">
+                    <img src="file:///C:/Users/User/.gemini/antigravity/brain/0571cbab-7dd0-4a86-8dd0-ca9bfcdfb085/bolo_laranja_png_1777499382190.png"
+                        class="w-full h-full object-cover">
+                </div>
+                <div class="insta-grid-item rounded-[2.5rem] overflow-hidden shadow-xl aspect-square mt-12">
+                    <img src="file:///C:/Users/User/.gemini/antigravity/brain/0571cbab-7dd0-4a86-8dd0-ca9bfcdfb085/media__1777502461722.jpg"
+                        class="w-full h-full object-cover">
+                </div>
+            </div>
+            <a href="https://www.instagram.com/ana_acanelinha" target="_blank" class="btn-squishy bg-candy-brown">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+                Ver Instagram
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-candy-pink pt-24 pb-12 px-6 text-white relative overflow-hidden">
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="grid md:grid-cols-3 gap-16 mb-16 text-center md:text-left">
+                <!-- Coluna 1: Marca -->
+                <div class="space-y-6">
+                    <h3 class="text-4xl md:text-5xl font-bold font-cursive drop-shadow-md">Açúcar & Canela 🍰</h3>
+                    <p class="text-lg italic opacity-90 leading-relaxed">"Doces feitos com amor, a adoçar seu dia!" ♡
+                    </p>
+                    <div class="flex justify-center md:justify-start gap-4 pt-2">
+                        <a href="https://www.instagram.com/ana_acanelinha" target="_blank"
+                            class="bg-white/20 p-4 rounded-full hover:bg-white hover:text-candy-pink hover:scale-110 shadow-lg transition-all">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                            </svg>
+                        </a>
+                        <a href="https://wa.me/5511910052707" target="_blank"
+                            class="bg-white/20 p-4 rounded-full hover:bg-candy-green hover:text-white hover:scale-110 shadow-lg transition-all">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+                                <path
+                                    d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Coluna 2: Navegação -->
+                <div class="space-y-6">
+                    <h4 class="text-xl font-bold uppercase tracking-widest text-candy-brown opacity-80">Explore</h4>
+                    <ul class="space-y-4 font-bold text-lg">
+                        <li><a href="#bolos" class="hover:text-candy-brown transition-colors">Cardápio de Bolos</a></li>
+                        <li><a href="#bolos" class="hover:text-candy-brown transition-colors">Bolos de Pote</a></li>
+                        <li><a href="#personalize" class="hover:text-candy-brown transition-colors">Monte seu Próprio
+                                Bolo</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3: Contato -->
+                <div class="space-y-6">
+                    <h4 class="text-xl font-bold uppercase tracking-widest text-candy-brown opacity-80">Pedidos</h4>
+                    <p
+                        class="font-bold text-3xl tracking-widest bg-white/20 inline-block px-4 py-2 rounded-2xl shadow-sm">
+                        11 91005-2707</p>
+                    <p class="opacity-90 italic text-sm">Aceitamos encomendas especiais para festas e eventos! Chame a
+                        gente.</p>
+                </div>
+            </div>
+
+            <hr class="border-white/30 mb-8">
+
+            <div
+                class="flex flex-col md:flex-row justify-between items-center gap-4 text-sm font-medium opacity-80 text-center">
+                <p>&copy; 2026 Açúcar & Canela. Todos os direitos reservados.</p>
+                <p class="opacity-70">* Imagens meramente ilustrativas.</p>
+            </div>
+        </div>
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 floating"
+            style="background-image: radial-gradient(white 2px, transparent 2px); background-size: 40px 40px;"></div>
+    </footer>
+
+    <script>
+        // Smooth Reveal Logic
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-card').forEach(el => observer.observe(el));
+
+        // Scroll Progress
+        window.onscroll = function () {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress").style.width = scrolled + "%";
+        };
+    </script>
+</body>
+
+</html>
